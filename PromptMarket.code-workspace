@@ -1,0 +1,55 @@
+{
+  "folders": [
+    {
+      "name": "frontend",
+      "path": "frontend"
+    },
+    {
+      "name": "backend",
+      "path": "backend"
+    }
+  ],
+  "settings": {
+    // General editor settings
+    "files.autoSave": "onFocusChange",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.wordWrap": "on",
+    "editor.minimap.enabled": true,
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.next": true
+    },
+    // ESLint / Prettier integration
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit"
+    },
+    "eslint.validate": [
+      "javascript",
+      "javascriptreact",
+      "typescript",
+      "typescriptreact"
+    ],
+    // TailwindCSS IntelliSense
+    "tailwindCSS.includeLanguages": {
+      "javascript": "javascript",
+      "javascriptreact": "javascriptreact",
+      "typescript": "typescript",
+      "typescriptreact": "typescriptreact"
+    },
+    "tailwindCSS.emmetCompletions": true,
+    // File associations
+    "files.associations": {
+      "*.js": "javascriptreact",
+      "*.jsx": "javascriptreact",
+      "*.ts": "typescriptreact",
+      "*.tsx": "typescriptreact"
+    },
+    // Disable built-in CSS/SCSS validation (Tailwind friendly)
+    "css.validate": false,
+    "scss.validate": false,
+    // Terminal defaults
+    "terminal.integrated.defaultProfile.windows": "Command Prompt"
+  }
+}
