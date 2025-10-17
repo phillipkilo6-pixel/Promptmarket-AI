@@ -1,41 +1,65 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { signup } from "../api/auth";
-import { useAuth } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+﻿import React, { useState, useEffect } from 'react';
+import { useAuth } from '../context/AuthContext';
+import axios from 'axios';
+import { motion } from 'framer-motion';
 
-export default function Signup() {
+const Signup = () => {
   const { setToken } = useAuth();
-  const nav = useNavigate();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [msg, setMsg] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [vibe, setVibe] = useState(0); // VibeGauge state
 
-  const submit = async (e) => {
+  useEffect(() => {
+    // Example: animate VibeGauge dynamically
+    const interval = setInterval(() => setVibe(Math.floor(Math.random() * 100)), 2000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
-    const res = await signup(email, password);
-    setLoading(false);
-    if (res.success) {
-      setToken(res.token);
-      nav("/dashboard");
-    } else {
-      setMsg(res.error || "Signup failed");
-    }
+    try {
+      if ('signup' !== '') {
+        const res = await axios.post('/api/signup', { email, password });
+        setToken(res.data.token);
+      }
+    } catch (error) { console.error(error); }
   };
 
   return (
-    <div className="flex items-center justify-center min-h-[70vh]">
-      <motion.div className="card p-8 rounded-2xl w-[400px]" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
-        <h2 className="text-2xl font-bold mb-4">Create account</h2>
-        <form onSubmit={submit} className="flex flex-col gap-3">
-          <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="p-3 rounded-lg bg-transparent border border-white/10" />
-          <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Password" className="p-3 rounded-lg bg-transparent border border-white/10" />
-          <button disabled={loading} className="mt-2 px-4 py-3 rounded-lg gradient-btn text-black font-semibold">{loading ? "Creating..." : "Create account"}</button>
-        </form>
-        {msg && <p className="mt-3 text-sm text-yellow-200">{msg}</p>}
-      </motion.div>
-    </div>
+    <motion.div
+      className='flex flex-col items-center justify-center min-h-screen bg-gradient-to-r from-primary to-secondary p-6'
+      initial={{ opacity: 0, y: -50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
+    >
+      <h1 className='text-4xl font-bold text-white mb-8'>Signup</h1>
+
+      { 'signup' !== '' ? (
+        <motion.form
+          onSubmit={handleSubmit}
+          className='bg-card p-8 rounded-xl shadow-lg flex flex-col gap-4 w-full max-w-md'
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          <input type='email' value={email} onChange={e => setEmail(e.target.value)} placeholder='Email' className='p-3 border rounded' />
+          <input type='password' value={password} onChange={e => setPassword(e.target.value)} placeholder='Password' className='p-3 border rounded' />
+          <motion.button type='submit' className='bg-accent text-white p-3 rounded font-semibold hover:bg-secondary transition-all' whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            Signup
+          </motion.button>
+        </motion.form>
+      ) : (
+        <div className='text-white text-center'>
+          <p>VibeGauge: {vibe}%</p>
+          <motion.div
+            className='w-64 h-8 bg-white rounded-full mt-4 overflow-hidden'
+            initial={{ width: 0 }}
+            animate={{ width: \\%\ }}
+            transition={{ duration: 1 }}
+          >
+            <div className='h-full bg-accent'></div>
+          </motion.div>
+        </div>
+      )}
+    </motion.div>
   );
-}
+};
+
+export default Signup;

@@ -1,28 +1,65 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+﻿import React, { useState, useEffect } from 'react';
+import { useAuth } from '../context/AuthContext';
+import axios from 'axios';
+import { motion } from 'framer-motion';
 
-export default function Home() {
+const Home = () => {
+  const { setToken } = useAuth();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [vibe, setVibe] = useState(0); // VibeGauge state
+
+  useEffect(() => {
+    // Example: animate VibeGauge dynamically
+    const interval = setInterval(() => setVibe(Math.floor(Math.random() * 100)), 2000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      if ('' !== '') {
+        const res = await axios.post('/api/', { email, password });
+        setToken(res.data.token);
+      }
+    } catch (error) { console.error(error); }
+  };
+
   return (
-    <div className="flex items-center justify-center min-h-[70vh]">
-      <motion.div
-        className="card p-10 rounded-3xl max-w-3xl text-center"
-        initial={{ scale: 0.98, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.6 }}
-      >
-        <h1 className="text-4xl font-extrabold mb-4 bg-clip-text text-transparent"
-          style={{ backgroundImage: "linear-gradient(90deg,#ffd166,#ff6fb5,#7c3aed)" }}>
-          PromptMarket AI
-        </h1>
-        <p className="text-white/90 mb-6">
-          Discover, buy, sell and test high-performing AI prompts. Monetize your best prompts or buy ready-to-run prompt packages.
-        </p>
-        <div className="flex justify-center gap-4">
-          <Link to="/signup" className="px-6 py-3 rounded-xl gradient-btn text-black font-bold">Get Started</Link>
-          <Link to="/login" className="px-6 py-3 rounded-xl border border-white/10 text-white">Log in</Link>
+    <motion.div
+      className='flex flex-col items-center justify-center min-h-screen bg-gradient-to-r from-primary to-secondary p-6'
+      initial={{ opacity: 0, y: -50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
+    >
+      <h1 className='text-4xl font-bold text-white mb-8'>Home</h1>
+
+      { '' !== '' ? (
+        <motion.form
+          onSubmit={handleSubmit}
+          className='bg-card p-8 rounded-xl shadow-lg flex flex-col gap-4 w-full max-w-md'
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          <input type='email' value={email} onChange={e => setEmail(e.target.value)} placeholder='Email' className='p-3 border rounded' />
+          <input type='password' value={password} onChange={e => setPassword(e.target.value)} placeholder='Password' className='p-3 border rounded' />
+          <motion.button type='submit' className='bg-accent text-white p-3 rounded font-semibold hover:bg-secondary transition-all' whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            Enter
+          </motion.button>
+        </motion.form>
+      ) : (
+        <div className='text-white text-center'>
+          <p>VibeGauge: {vibe}%</p>
+          <motion.div
+            className='w-64 h-8 bg-white rounded-full mt-4 overflow-hidden'
+            initial={{ width: 0 }}
+            animate={{ width: \\%\ }}
+            transition={{ duration: 1 }}
+          >
+            <div className='h-full bg-accent'></div>
+          </motion.div>
         </div>
-      </motion.div>
-    </div>
+      )}
+    </motion.div>
   );
-}
+};
+
+export default Home;

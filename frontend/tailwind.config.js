@@ -1,13 +1,5 @@
-module.exports = {
-  content: ["./index.html", "./src/**/*.{js,jsx}"],
-  theme: {
-    extend: {
-      colors: {
-        pmPink: "#ff6fb5",
-        pmIndigo: "#6c4ef6",
-        pmYellow: "#ffd166"
-      }
-    }
-  },
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: { extend: { colors: { primary: '#4f46e5', secondary: '#ec4899', accent: '#facc15', background: '#0f172a', card: '#1e293b' } } },
   plugins: []
-};
+}
